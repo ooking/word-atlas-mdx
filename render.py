@@ -77,5 +77,7 @@ def render(row, topic, highlights, words, recordings):
         result.append(f'<p class="usage-note">用法提醒：{h(row["note"])}</p>')
     result.append('<div class="wa-credit"><a href="https://github.com/designfuchen/word-atlas">Word Atlas contributors</a> — '
                   '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · MDX 改编 '
-                  '<a href="https://github.com/ooking/word-atlas-mdx">ooking/word-atlas-mdx</a></div>')
+                  '<a href="https://github.com/ooking/word-atlas-mdx">'
+                  '<img class="wa-github" src="github.png" width="14" height="14" alt="">'
+                  'ooking/word-atlas-mdx</a></div>')
     return "".join(result) + '</div></div></div>'

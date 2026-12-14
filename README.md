@@ -4,7 +4,9 @@
 
 ## 安装词典
 
-可在 [GitHub Releases](https://github.com/ooking/word-atlas-mdx/releases) 查看是否有词典包。若只有 Source code，请按下文构建。自行构建时，输出文件位于 `dist/`。把 `WordAtlas.mdx`、`WordAtlas.mdd` 和 `WordAtlas.css` 放在同一目录，保留文件名。用支持 MDict 的阅读器导入词典，若阅读器要求单独选择资源包，请同时选择 MDD。oDict Chrome 可关联包含上述三个文件的目录。
+**正式版下载**　[前往 oDict 下载 Word Atlas 词典包](https://odict.touchany.com/mac.html)
+
+下载后解压 ZIP 文件。自行构建时，输出文件位于 `dist/`。把 `WordAtlas.mdx`、`WordAtlas.mdd` 和 `WordAtlas.css` 放在同一目录，保留文件名。用支持 MDict 的阅读器导入词典，若阅读器要求单独选择资源包，请同时选择 MDD。oDict Chrome 可关联包含上述三个文件的目录。
 
 词条使用 UTF-8 HTML 和 MDict 2.0，图片、字体和 MP3 在 MDD 内。词条仅引用外部 WordAtlas.css，阅读器需支持加载同目录的 CSS。通过 `sound://` 朗读，通过 `entry://` 跳转。没有在线依赖或运行时 JavaScript。阅读器可能限制字体、媒体查询或布局属性，实际效果取决于客户端。
 
@@ -54,7 +56,7 @@ npm ci --ignore-scripts
 - `build.py` 从 `data/word-atlas.json` 读取词条，从 `public/atlas/index.json` 获取主题名称，分块写入词典和资源包。
 - `render.py`、`style.py`、`entry.css` 适配 `src/ui/EntryView.tsx`、`Speak.tsx` 和 `src/styles/app.css`。保留英美两种声音，包括音标相同的情况。标熟、收藏、分享和复习状态依赖原应用，未移植。
 - `highlight.ts` 源自 Word Atlas 的 `src/lib/text.ts` 和 `src/ui/WordLookup.tsx`。由 `prepare.mjs` 在构建时处理例句高亮和词形跳转。
-- 完整构建将 [assets](assets/) 中的朗读图标 `volume-2.png` 和提示图标 `lightbulb.png` 直接打包进 MDD。图标来自 Lucide，详见[图标许可](assets/LICENSE-Lucide)。
+- 完整构建将 [assets](assets/) 中的朗读图标 `volume-2.png`、提示图标 `lightbulb.png` 和署名图标 `github.png` 直接打包进 MDD。图标来自 Lucide，详见[图标许可](assets/LICENSE-Lucide)。
 - 直接打包 `public/atlas/img` 中的原始 WebP 插画，阅读器需支持 WebP。只打包原项目已有的 MP3。无录音的例句保留英文和译文，隐藏播放按钮。
 
 ## 主题与常见问题

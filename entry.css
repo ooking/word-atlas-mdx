@@ -183,6 +183,13 @@ html, body {
   color: var(--ink-3);
 }
 .wa .wa-credit a { white-space: nowrap; }
+.wa .wa-credit .wa-github {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.25em;
+  vertical-align: -0.18em;
+}
 .wa .wa-credit a:hover { text-decoration: underline; }
 @media (max-width: 340px) {
   .wa .wa-credit { font-size: 10px; }

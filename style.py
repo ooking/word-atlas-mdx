@@ -46,7 +46,7 @@ def stylesheets(source):
         sheet = fonts + "\n" + resolve(text, palette)
         sheet += f"\n.wa {{ color-scheme: {mode}; }}\n"
         if mode == "dark":
-            sheet += ".wa .speak-icon img { filter: invert(1); }\n"
+            sheet += ".wa .speak-icon img, .wa .wa-github { filter: invert(1); }\n"
         return sheet
 
     light = theme("light", variables)

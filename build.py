@@ -68,7 +68,7 @@ def pack(source, stage, *, text_only=False):
     for name, content in themes.items():
         (stage/name).write_text(content)
     icons = ROOT / "assets"
-    for name in ("volume-2.png", "lightbulb.png"):
+    for name in ("volume-2.png", "lightbulb.png", "github.png"):
         asset(name, icons / name)
     fonts = ROOT/"node_modules/@fontsource-variable/fraunces"
     for kind in ("normal","italic"):
