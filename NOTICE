@@ -1,0 +1,20 @@
+Word Atlas MDX · 词光 MDX
+https://github.com/ooking/word-atlas-mdx
+Copyright (c) 2026 ooking. Original conversion code is licensed under MIT.
+
+Based on Word Atlas by Word Atlas contributors
+https://github.com/designfuchen/word-atlas
+Upstream code and UI design: MIT (see LICENSE-Word-Atlas).
+Adaptations include offline MDX/MDD packaging, entry layout, word links,
+example highlighting and external themes.
+
+Dictionary text, illustrations and finished audio recordings:
+Word Atlas contributors — CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+The upstream content license applies to the extent of the rights granted
+by its authors. The MIT license for this tool does not relicense that content.
+
+Bundled resources retain their original licenses:
+Fraunces (SIL Open Font License 1.1) — https://github.com/undercasetype/Fraunces
+Lucide icons — https://lucide.dev/license
+The full build includes the applicable license notices in NOTICE.txt.

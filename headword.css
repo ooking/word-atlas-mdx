@@ -1,0 +1,53 @@
+.wa .wa-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 14px;
+}
+.wa .wa-term {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+.wa .wa-heading .headword { margin: 8px 0 12px; }
+.wa .pron .speak { max-width: 100%; }
+.wa .pron .speak-label, .wa .pron .ipa {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wa .wa-art {
+  display: block;
+  width: 41%;
+  max-width: 236px;
+  margin: 0 0 0 12px;
+  padding: 0;
+}
+.wa .wa-art summary {
+  display: block;
+  list-style: none;
+  cursor: zoom-in;
+  padding: 0;
+  margin: 0;
+}
+.wa .wa-art summary::-webkit-details-marker { display: none; }
+.wa .wa-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+@supports (display: flex) {
+  .wa .wa-heading:has(> .wa-art[open]) {
+    display: block;
+  }
+  .wa .wa-art[open] {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: none;
+    margin: 14px 0 0;
+  }
+  .wa .wa-art[open] summary {
+    max-width: 640px;
+    margin: auto;
+    cursor: zoom-out;
+  }
+}

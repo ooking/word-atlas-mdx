@@ -1,0 +1,189 @@
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.wa {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/1.6 var(--sans);
+  padding: 12px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+.wa,
+.wa * {
+  box-sizing: border-box;
+}
+.wa h2,
+.wa h3,
+.wa p,
+.wa ul,
+.wa ol,
+.wa li,
+.wa img {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.wa a {
+  text-decoration: none;
+  color: inherit;
+}
+.wa .ex-en mark {
+  background-color: var(--mark);
+}
+/* source */
+.wa .entry-head {
+  min-height: 28px;
+}
+.wa .headword {
+  font-size: clamp(32px, 7vw, 48px);
+}
+.wa .senses,
+.wa .tip,
+.wa .block {
+  margin-top: 18px;
+}
+.wa .block {
+  padding-top: 14px;
+}
+.wa .lv-A1,
+.wa .lv-A2 {
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+.wa .lv-B1,
+.wa .lv-B2 {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+.wa .lv-C1,
+.wa .lv-C2 {
+  background: var(--terra-soft);
+  color: var(--terra);
+}
+.wa .speak-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* PNG speakers cannot inherit the original SVG's currentColor. */
+.wa .speak:hover .speak-icon,
+.wa .speak:focus-visible .speak-icon {
+  background-color: var(--paper-3);
+  color: var(--ink);
+}
+.wa .speak-icon img {
+  width: 15px;
+  height: 15px;
+}
+.wa .tip img {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.wa .specimen i {
+  width: 28px;
+}
+.wa .senses li {
+  display: flex;
+  flex-wrap: wrap;
+}
+.wa .senses .pos {
+  width: 48px;
+}
+.wa .senses .en {
+  width: 100%;
+  padding-left: 54px;
+}
+.wa .senses .zh {
+  flex: 1;
+  min-width: 0;
+}
+.wa .collocations small {
+  display: block;
+}
+.wa .collocations,
+.wa .relations {
+  display: flex;
+  flex-wrap: wrap;
+}
+.wa .collocations li {
+  flex: 1 1 190px;
+}
+.wa .relations > div {
+  flex: 1 1 150px;
+}
+@media (max-width: 559px) {
+  .wa .headword {
+    margin-bottom: 10px;
+  }
+  .wa .pron {
+    gap: 6px;
+  }
+  .wa .speak.has-label {
+    padding-right: 10px;
+    gap: 6px;
+  }
+  .wa .speak-label {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .wa .specimen {
+    margin-top: 10px;
+  }
+}
+.wa .lookup-word {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  padding: 0 1px;
+  margin: 0 -1px;
+  border-radius: 5px;
+  border-bottom: 1px dotted rgba(171, 167, 159, 0.58);
+}
+.wa .lookup-word:hover {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+@supports (grid-template-columns: 1fr) {
+  .wa .senses li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+  }
+  .wa .senses .pos {
+    width: auto;
+  }
+  .wa .senses .en {
+    padding-left: 0;
+  }
+  .wa .collocations,
+  .wa .relations {
+    display: grid;
+  }
+  @media (max-width: 559px) {
+    .wa .senses li {
+      grid-template-columns: 38px 1fr;
+    }
+  }
+}
+
+.wa .wa-credit {
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.wa .wa-credit a { white-space: nowrap; }
+.wa .wa-credit a:hover { text-decoration: underline; }
+@media (max-width: 340px) {
+  .wa .wa-credit { font-size: 10px; }
+}
