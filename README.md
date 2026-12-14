@@ -8,30 +8,54 @@
 
 词条使用 UTF-8 HTML 和 MDict 2.0，图片、字体和 MP3 在 MDD 内。词条仅引用外部 WordAtlas.css，阅读器需支持加载同目录的 CSS。通过 `sound://` 朗读，通过 `entry://` 跳转。没有在线依赖或运行时 JavaScript。阅读器可能限制字体、媒体查询或布局属性，实际效果取决于客户端。
 
-## 在 macOS 重新生成
+## 从源码构建
 
-需要 Python 3.12、Node.js 22 或以上、npm 和 ImageMagick 7（提供 `magick` 命令）。从终端执行以下命令。已有本仓库时，从项目目录跳过前两行。
+准备 Python 3.12、Node.js 22 或更高版本、npm 和 Git。以下命令使用 POSIX shell，假设转换工具和上游源码放在同一父目录下。已有上游源码时，跳过第二条克隆命令，并将后续的 `../word-atlas` 换成实际路径。
+
+### 获取源码并安装依赖
 
 ```sh
 git clone https://github.com/ooking/word-atlas-mdx.git
+git clone --depth 1 https://github.com/designfuchen/word-atlas.git
 cd word-atlas-mdx
-git clone --depth 1 https://github.com/designfuchen/word-atlas.git ../word-atlas
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 npm ci --ignore-scripts
+```
+
+上游目录需要包含 `data/`、`public/atlas/`、`src/styles/`、`LICENSE` 和 `CONTENT_LICENSE.md`。请使用可信的源码，并记录上游提交版本以便复现。构建过程只读取上游文件。
+
+### 完整构建
+
+在转换工具的根目录执行以下命令。请预留约 4 GB 可用空间，并提前备份自行修改的样式。构建会替换 `dist/` 下的同名文件。
+
+```sh
 .venv/bin/python build.py ../word-atlas
 ```
 
-若已有上游源码，可跳过克隆并将 `../word-atlas` 换成对应目录。建议记录所用的上游提交版本，便于复现。构建时需要完整的 data、public/atlas、src/styles 以及根目录的 `LICENSE` 和 `CONTENT_LICENSE.md`。使用可信的本地源目录，构建过程不修改它。临时文件放在 dist 下，请预留约 4 GB 空间。成功生成后会替换同名输出。
-
-- `build.py` 从 `data/word-atlas.json` 读取词条，从 `public/atlas/index.json` 获取主题名称，分块写入词典和资源包。
-- `render.py`、`style.py`、`entry.css` 适配 `src/ui/EntryView.tsx`、`Speak.tsx` 和 `src/styles/app.css`。保留英美两种声音，包括音标相同的情况。标熟、收藏、分享和复习状态依赖原应用，未移植。
-- `highlight.ts` 源自 Word Atlas 的 `src/lib/text.ts` 和 `src/ui/WordLookup.tsx`。由 `prepare.mjs` 在构建时处理例句高亮和词形跳转，同时生成 Lucide 图标。
-- 直接打包 `public/atlas/img` 中的原始 WebP 插画，阅读器需支持 WebP。只打包原项目已有的 MP3。无录音的例句保留英文和译文，隐藏播放按钮。
+输出包括 `WordAtlas.mdx`、`WordAtlas.mdd`、四份 CSS 和 `NOTICE.txt`。首次构建或更新插画、音频、字体、图标及授权声明时，请执行完整构建。
 
 ### 增量构建
 
-完整构建命令追加 `--text-only` 可单独更新词条正文，需已有匹配的 `dist/WordAtlas.mdd`。插画、音频或字体变化时请重新完整构建。修改 `entry.css`、`headword.css` 或配色后，追加 `--css-only` 可单独生成默认、纯白、透明和深色四份样式表。完整构建和单独生成样式都会重写默认文件名下的样式，手动定制请先备份。
+仅修改词条正文时，可复用已有的 `dist/WordAtlas.mdd`。请确保词条引用的资源与该文件匹配。
+
+```sh
+.venv/bin/python build.py ../word-atlas --text-only
+```
+
+仅修改样式时，可单独重新生成默认、纯白、透明和深色四份 CSS。同名样式表会被覆盖。
+
+```sh
+.venv/bin/python build.py ../word-atlas --css-only
+```
+
+### 构建流程
+
+- `build.py` 从 `data/word-atlas.json` 读取词条，从 `public/atlas/index.json` 获取主题名称，分块写入词典和资源包。
+- `render.py`、`style.py`、`entry.css` 适配 `src/ui/EntryView.tsx`、`Speak.tsx` 和 `src/styles/app.css`。保留英美两种声音，包括音标相同的情况。标熟、收藏、分享和复习状态依赖原应用，未移植。
+- `highlight.ts` 源自 Word Atlas 的 `src/lib/text.ts` 和 `src/ui/WordLookup.tsx`。由 `prepare.mjs` 在构建时处理例句高亮和词形跳转。
+- 完整构建将 [assets](assets/) 中的朗读图标 `volume-2.png` 和提示图标 `lightbulb.png` 直接打包进 MDD。图标来自 Lucide，详见[图标许可](assets/LICENSE-Lucide)。
+- 直接打包 `public/atlas/img` 中的原始 WebP 插画，阅读器需支持 WebP。只打包原项目已有的 MP3。无录音的例句保留英文和译文，隐藏播放按钮。
 
 ## 主题与常见问题
 

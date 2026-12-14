@@ -1,6 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { execFileSync } from "node:child_process";
 import ts from "typescript";
 
 const [source, out] = process.argv.slice(2);
@@ -37,25 +36,3 @@ for (const row of words) {
   });
 }
 writeFileSync(join(out, "parts.json"), JSON.stringify(parts));
-for (const [name, color] of [
-  ["volume-2", "#1a2035"],
-  ["lightbulb", "#cb922c"],
-]) {
-  const nodes = JSON.parse(read("node_modules/lucide-static/icon-nodes.json"))[
-    name
-  ];
-  const shapes = nodes
-    .map(
-      ([tag, attrs]) =>
-        `<${tag} ${Object.entries(attrs)
-          .map(([k, v]) => `${k}="${v}"`)
-          .join(" ")}/>`,
-    )
-    .join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${shapes}</svg>`;
-  execFileSync(
-    "magick",
-    ["-background", "none", "svg:-", join(out, name + ".png")],
-    { input: svg },
-  );
-}

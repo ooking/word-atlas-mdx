@@ -67,15 +67,16 @@ def pack(source, stage, *, text_only=False):
     themes = stylesheets(source)
     for name, content in themes.items():
         (stage/name).write_text(content)
-    for path in [stage/"volume-2.png",stage/"lightbulb.png"]:
-        asset(path.name,path)
+    icons = ROOT / "assets"
+    for name in ("volume-2.png", "lightbulb.png"):
+        asset(name, icons / name)
     fonts = ROOT/"node_modules/@fontsource-variable/fraunces"
     for kind in ("normal","italic"):
         name = f"fraunces-latin-opsz-{kind}.woff2"
         asset(name,fonts/"files"/name)
     notices = [ROOT/"NOTICE", ROOT/"LICENSE", ROOT/"LICENSE-Word-Atlas",
                source/"CONTENT_LICENSE.md", fonts/"LICENSE",
-               ROOT/"node_modules/lucide-static/LICENSE"]
+               icons / "LICENSE-Lucide"]
     if (source/"LICENSE").read_text() != (ROOT/"LICENSE-Word-Atlas").read_text():
         notices.insert(3, source/"LICENSE")
     (stage/"NOTICE.txt").write_text("\n\n".join(p.read_text() for p in notices))

@@ -16,5 +16,6 @@ by its authors. The MIT license for this tool does not relicense that content.
 
 Bundled resources retain their original licenses:
 Fraunces (SIL Open Font License 1.1) — https://github.com/undercasetype/Fraunces
-Lucide icons — https://lucide.dev/license
+Lucide icons (lucide-static 0.577.0, converted to PNG) — https://lucide.dev/license
+See assets/LICENSE-Lucide for the Lucide and Feather license notices.
 The full build includes the applicable license notices in NOTICE.txt.
